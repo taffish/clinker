@@ -1,0 +1,49 @@
+[package]
+name = "clinker"
+kind = "tool"
+version = "0.0.32"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/clinker"
+
+[command]
+name = "taf-clinker"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[meta]
+domain = "bio"
+categories = ["gene-cluster", "comparative-genomics", "visualisation", "biosynthetic-gene-clusters"]
+keywords = ["clinker", "clustermap", "genbank", "gff3", "gene-cluster", "biosynthetic-gene-cluster", "synteny", "html-report", "svg"]
+description = "clinker 0.0.32 for comparing gene clusters from GenBank or GFF3 inputs and generating alignment summaries, sessions, similarity matrices, and static clustermap.js HTML visualisations."
+
+[container]
+image = "ghcr.io/taffish/clinker:0.0.32-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[upstream]
+name = "clinker"
+type = "github"
+repo = "gamcil/clinker"
+homepage = "https://github.com/gamcil/clinker"
+release_url = "https://github.com/gamcil/clinker/tree/v0.0.32"
+downloads = "https://pypi.org/project/clinker/0.0.32/; https://github.com/gamcil/clinker/archive/refs/tags/v0.0.32.tar.gz"
+version = "0.0.32"
+license = "MIT"
+citation = "Gilchrist and Chooi 2021"
+doi = "10.1093/bioinformatics/btab007"
+pmid = "33459763"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 240
+exist = ["clinker", "python", "python3"]
+test = ["test \"$(python -c 'import importlib.metadata; print(importlib.metadata.version(\"clinker\"))')\" = '0.0.32' && clinker --version | grep -Fx 'clinker v0.0.32' >/dev/null", "clinker --help 2>&1 | grep -F 'gene cluster comparison figures' >/dev/null && clinker --help 2>&1 | grep -F -- '--plot' >/dev/null && python -c 'import pathlib; import clinker, Bio, numpy, scipy, gffutils, disjoint_set, clinker.plot; d = pathlib.Path(clinker.plot.__file__).parent / \"plot\"; assert (d / \"index.html\").is_file(); assert (d / \"clustermap.min.js\").is_file()'", "mkdir -p /tmp/taf-clinker-gbk && cd /tmp/taf-clinker-gbk && cp '/opt/clinker/examples/A. alliaceus CBS 536.65.gbk' a.gbk && cp '/opt/clinker/examples/A. versicolor CBS 583.65.gbk' b.gbk && clinker a.gbk b.gbk -o alignments.csv -dl ',' -dc 3 -s session.json -ji 2 -mo matrix.tsv -p plot.html -j 1 -f >/tmp/taf-clinker-gbk.log 2>&1 && test -s alignments.csv && test -s session.json && test -s matrix.tsv && test -s plot.html && grep -F '\"clusters\"' session.json >/dev/null && grep -F 'clustermap' plot.html >/dev/null", "mkdir -p /tmp/taf-clinker-gff && cd /tmp/taf-clinker-gff && printf '>ctg1\\nATGAAAACCGCTTACATTGCTAAACAAAGACAAATTTCCTTCGTGAAATCCCATTTC\\n' > a.fa && printf '>ctg2\\nATGAAAACCGCTTACATTGCTAAACAAAGACAAATTTCCTTCGTGAAATCCCATTTC\\n' > b.fa && printf '##gff-version 3\\n##sequence-region ctg1 1 60\\nctg1\\tTAFFISH\\tgene\\t1\\t60\\t.\\t+\\t.\\tID=gene_a\\nctg1\\tTAFFISH\\tCDS\\t1\\t60\\t.\\t+\\t0\\tID=cds_a;Parent=gene_a;locus_tag=gene_a;translation=MKTAYIAKQRQISFVKSHF\\n' > a.gff3 && printf '##gff-version 3\\n##sequence-region ctg2 1 60\\nctg2\\tTAFFISH\\tgene\\t1\\t60\\t.\\t+\\t.\\tID=gene_b\\nctg2\\tTAFFISH\\tCDS\\t1\\t60\\t.\\t+\\t0\\tID=cds_b;Parent=gene_b;locus_tag=gene_b;translation=MKTAYIAKQRQISFVKSHF\\n' > b.gff3 && clinker a.gff3 b.gff3 -na -s session.json -ji 2 -p plot.html -f >/tmp/taf-clinker-gff.log 2>&1 && test -s session.json && test -s plot.html && grep -F 'gene_a' session.json >/dev/null && grep -F 'clustermap' plot.html >/dev/null"]
