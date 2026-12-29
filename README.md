@@ -1,32 +1,33 @@
-# taf-clinker
+# clinker
 
-TAFFISH wrapper for [clinker](https://github.com/gamcil/clinker), a Python
-tool for comparing gene clusters and generating publication-oriented
-clustermap.js visualisations from GenBank or GFF3 inputs.
+clinker compares gene clusters in GenBank or GFF3 files and produces HTML diagrams and similarity matrices.
 
-This repository packages upstream clinker release `0.0.32` as the TAFFISH
-package `0.0.32-r1`.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `clinker` · `0.0.32-r1` · [Upstream](https://github.com/gamcil/clinker) · [TAFFISH Hub](https://taffish.github.io/en/apps/clinker/0.0.32-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install clinker
-```
-
-Install the exact release:
-
-```sh
 taf install clinker 0.0.32-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Run from the directory containing the two annotated GenBank files `cluster1.gbk` and `cluster2.gbk`.
 
 ```sh
-taf install --from .
+taf-clinker-v0.0.32-r1 clinker cluster1.gbk cluster2.gbk -o alignments.txt
 ```
+
+Read `alignments.txt` for the cluster comparison. This invocation requests text output, not an HTML plot.
 
 ## Usage
 
@@ -96,7 +97,80 @@ For GFF3 or GTF input, clinker expects a corresponding FASTA file with the same
 basename in the same directory, such as `cluster1.gff3` plus `cluster1.fa`.
 Supported FASTA suffixes include `.fa`, `.fsa`, `.fna`, `.fasta`, and `.faa`.
 
-## Package
+### TAFFISH help
+
+```sh
+taf-clinker-v0.0.32-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/clinker/0.0.32-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Outputs And Boundaries
+
+Useful output options include:
+
+```text
+-o FILE       pairwise gene alignment summary
+-s FILE       clinker session JSON
+-mo FILE      cluster similarity matrix
+-p FILE.html  portable static clustermap.js HTML visualisation
+```
+
+Use `-p plot.html` for TAFFISH workflows. Upstream clinker also supports bare
+`-p`, which starts a temporary localhost HTTP server and tries to open a web
+browser. In a one-shot TAFFISH container that server runs inside the container
+and is not treated as a stable GUI or service app. This package therefore
+documents static HTML generation as the recommended visualisation path.
+
+clinker was designed for small gene-cluster regions, especially biosynthetic
+gene clusters. It is not a whole-genome alignment engine, and very large inputs
+can scale poorly because the pairwise alignment and SVG visualisation become
+large.
+
+## Technical Details
+
+Release: [v0.0.32-r1](https://github.com/taffish/clinker/tree/v0.0.32-r1) · [Package manifest](https://github.com/taffish/clinker/blob/6d8ebdc652c45072dd02023457a7bfca3624cd2c/taffish.toml) · Image: `ghcr.io/taffish/clinker:0.0.32-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [clinker](https://github.com/gamcil/clinker), a Python
+tool for comparing gene clusters and generating publication-oriented
+clustermap.js visualisations from GenBank or GFF3 inputs.
+
+This repository packages upstream clinker release `0.0.32` as the TAFFISH
+package `0.0.32-r1`.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install clinker
+```
+
+Install the exact release:
+
+```sh
+taf install clinker 0.0.32-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: clinker
@@ -108,7 +182,10 @@ upstream tag: v0.0.32
 runtime version: clinker v0.0.32
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `python:3.11-slim-bookworm`, installs the pinned PyPI package
@@ -136,29 +213,10 @@ linux/amd64
 linux/arm64
 ```
 
-## Outputs And Boundaries
+</details>
 
-Useful output options include:
-
-```text
--o FILE       pairwise gene alignment summary
--s FILE       clinker session JSON
--mo FILE      cluster similarity matrix
--p FILE.html  portable static clustermap.js HTML visualisation
-```
-
-Use `-p plot.html` for TAFFISH workflows. Upstream clinker also supports bare
-`-p`, which starts a temporary localhost HTTP server and tries to open a web
-browser. In a one-shot TAFFISH container that server runs inside the container
-and is not treated as a stable GUI or service app. This package therefore
-documents static HTML generation as the recommended visualisation path.
-
-clinker was designed for small gene-cluster regions, especially biosynthetic
-gene clusters. It is not a whole-genome alignment engine, and very large inputs
-can scale poorly because the pairwise alignment and SVG visualisation become
-large.
-
-## Smoke Checks
+<details>
+<summary>Smoke Checks</summary>
 
 The TAFFISH metadata declares Docker smoke checks that verify:
 
@@ -173,7 +231,15 @@ test:  minimal GFF3 plus matching FASTA inputs parse and produce a static HTML p
 Each smoke command is self-contained because the public index runs every
 `[smoke].test` entry in a fresh temporary container.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 ```text
 source:  https://github.com/gamcil/clinker
@@ -193,3 +259,7 @@ Gilchrist CLM, Chooi Y-H. clinker & clustermap.js: automatic generation of
 gene cluster comparison figures. Bioinformatics. 2021.
 doi:10.1093/bioinformatics/btab007. PMID: 33459763.
 ```
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
