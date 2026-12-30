@@ -8,6 +8,10 @@ clinker compares gene clusters in GenBank or GFF3 files and produces HTML diagra
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**clinker 0.0.32** runs as `clinker` in **Python 3.11.15**. Put `clinker` before positional input files so the launcher selects the correct program. Interactive plots are HTML files you open in a browser.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
