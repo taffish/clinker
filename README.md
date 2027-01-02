@@ -2,9 +2,14 @@
 
 clinker compares gene clusters in GenBank or GFF3 files and produces HTML diagrams and similarity matrices.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+clinker is developed by the [clinker project](https://github.com/gamcil/clinker). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `clinker` · `0.0.32-r1` · [Upstream](https://github.com/gamcil/clinker) · [TAFFISH Hub](https://taffish.github.io/en/apps/clinker/0.0.32-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `clinker` · `0.0.32-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/clinker/0.0.32-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/clinker) and [GHCR](https://github.com/taffish/clinker/pkgs/container/clinker).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
